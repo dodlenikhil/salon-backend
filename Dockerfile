@@ -1,14 +1,13 @@
-# Use official Java runtime
 FROM eclipse-temurin:21-jdk
 
-# Set working directory
 WORKDIR /app
 
-# Copy project files
 COPY . .
 
-# Build the application
-RUN ./mvnw clean package -DskipTests || mvn clean package -DskipTests
+RUN chmod +x gradlew
 
-# Run the jar file
-CMD ["java", "-jar", "target/Salon-0.0.1-SNAPSHOT.jar"]
+RUN ./gradlew clean build -x test
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "build/libs/Salon-0.0.1-SNAPSHOT.jar"]
